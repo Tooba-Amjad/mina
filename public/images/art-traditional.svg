@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" width="800" height="960">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#F8F4EE"/>
+      <stop offset="65%" stop-color="#E7D8C3"/>
+      <stop offset="100%" stop-color="#D6B98C"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="960" fill="#F1E8DC"/>
+  <rect x="75" y="75" width="650" height="810" fill="url(#glow)" stroke="#681F35" stroke-width="5"/>
+  <rect x="102" y="102" width="596" height="756" fill="none" stroke="#D6B98C" stroke-width="2.5"/>
+  <path d="M180 790 L180 350 Q400 175 620 350 L620 790 Z" fill="#681F35" opacity="0.1"/>
+  <path d="M210 790 L210 375 Q400 215 590 375 L590 790" fill="none" stroke="#681F35" stroke-width="4"/>
+  <!-- Botanical miniature motif -->
+  <g stroke="#681F35" stroke-width="3" fill="none">
+    <path d="M400 760 C400 600 400 450 400 320"/>
+    <path d="M400 640 C340 595 290 540 275 470"/>
+    <path d="M400 580 C465 535 510 480 525 415"/>
+    <path d="M400 480 C350 445 315 395 310 340"/>
+  </g>
+  <g fill="#A45B68">
+    <ellipse cx="272" cy="462" rx="22" ry="12" transform="rotate(-35 272 462)"/>
+    <ellipse cx="528" cy="408" rx="22" ry="12" transform="rotate(35 528 408)"/>
+    <ellipse cx="308" cy="332" rx="18" ry="10" transform="rotate(-25 308 332)"/>
+    <circle cx="400" cy="300" r="24" fill="#681F35"/>
+    <circle cx="400" cy="300" r="10" fill="#D6B98C"/>
+  </g>
+  <g fill="#D6B98C">
+    <circle cx="245" cy="220" r="5"/>
+    <circle cx="555" cy="220" r="5"/>
+    <circle cx="400" cy="175" r="7"/>
+  </g>
+</svg>

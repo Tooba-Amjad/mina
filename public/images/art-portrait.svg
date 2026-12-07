@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" width="800" height="960">
+  <defs>
+    <radialGradient id="chiaroscuro" cx="46%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#D6B98C" stop-opacity="0.55"/>
+      <stop offset="48%" stop-color="#681F35" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#221C1A"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="960" fill="url(#chiaroscuro)"/>
+  <!-- Expressive painterly silhouette in chiaroscuro -->
+  <path d="M170 960 C190 730 270 635 375 615 L455 615 C565 640 620 745 645 960 Z" fill="#3B1420"/>
+  <path d="M235 960 C255 770 315 690 395 675 L465 715 L360 960 Z" fill="#A45B68" opacity="0.55"/>
+  <ellipse cx="405" cy="395" rx="108" ry="142" fill="#E6CDB2"/>
+  <path d="M310 345 C315 245 410 215 485 255 C525 280 545 365 515 445 C500 355 445 315 390 315 C340 315 315 360 310 345 Z" fill="#221C1A"/>
+  <path d="M362 515 C365 570 365 605 352 630 L458 630 C442 595 442 555 445 505 Z" fill="#D4B294"/>
+  <path d="M365 405 Q385 396 402 405" stroke="#221C1A" stroke-width="3.5" fill="none"/>
+  <path d="M430 405 Q448 396 465 405" stroke="#221C1A" stroke-width="3.5" fill="none"/>
+  <path d="M398 468 Q418 478 440 468" stroke="#681F35" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="482" cy="458" r="14" fill="#D6B98C" opacity="0.85"/>
+</svg>
