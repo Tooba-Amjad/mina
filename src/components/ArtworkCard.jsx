@@ -5,9 +5,11 @@ import { useStore } from '../context/StoreContext';
 import { formatPKR } from '../utils/format';
 
 export default function ArtworkCard({ artwork }) {
-  const { wishlist, toggleWishlist, addToCart, setQuickViewArtwork } = useStore();
+  const { wishlist, toggleWishlist, addToCart, setQuickViewArtwork, getEffectivePrice } = useStore();
   const isWishlisted = wishlist.includes(artwork.id);
-  const isSoldOut = artwork.availability === 'Sold Out' || artwork.stock <= 0;
+  const isSoldOut =
+    ['Sold Out', 'Reserved', 'Unavailable'].includes(artwork.availability) || artwork.stock <= 0;
+  const effectivePrice = getEffectivePrice(artwork);
 
   const badgeClass =
     artwork.badge === 'Best Seller'
@@ -81,7 +83,14 @@ export default function ArtworkCard({ artwork }) {
         </span>
 
         <div className="product-card__footer">
-          <span className="product-card__price">{formatPKR(artwork.price)}</span>
+          <div>
+            <span className="product-card__price">{formatPKR(effectivePrice)}</span>
+            {artwork.salePrice && artwork.salePrice < artwork.price && (
+              <span style={{ fontSize: '0.76rem', textDecoration: 'line-through', color: 'var(--color-charcoal-subtle)', marginLeft: '0.4rem' }}>
+                {formatPKR(artwork.price)}
+              </span>
+            )}
+          </div>
           <span style={{ fontSize: '0.75rem', color: 'var(--color-charcoal-subtle)' }}>
             {artwork.artworkType}
           </span>

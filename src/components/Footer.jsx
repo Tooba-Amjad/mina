@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { useStore } from '../context/StoreContext';
 
 export default function Footer() {
+  const { cmsContent } = useStore();
   return (
     <footer className="site-footer">
       <div className="container">
@@ -87,18 +89,18 @@ export default function Footer() {
             <ul className="footer-links">
               <li style={{ display: 'flex', gap: '0.55rem', alignItems: 'flex-start' }}>
                 <MapPin size={15} style={{ color: '#D6B98C', marginTop: '3px', flexShrink: 0 }} />
-                <span>Studio 12, Gulberg III, Lahore, Pakistan</span>
+                <span>{cmsContent.contactAddress}</span>
               </li>
               <li style={{ display: 'flex', gap: '0.55rem', alignItems: 'center' }}>
                 <Phone size={15} style={{ color: '#D6B98C', flexShrink: 0 }} />
-                <span>+92 300 8451920</span>
+                <span>{cmsContent.contactPhone}</span>
               </li>
               <li style={{ display: 'flex', gap: '0.55rem', alignItems: 'center' }}>
                 <Mail size={15} style={{ color: '#D6B98C', flexShrink: 0 }} />
-                <span>studio@luma-gallery.pk</span>
+                <span>{cmsContent.contactEmail}</span>
               </li>
               <li style={{ fontSize: '0.82rem', color: 'rgba(241, 232, 220, 0.65)', marginTop: '0.35rem' }}>
-                Mon – Sat: 10:00 AM – 7:00 PM PKT
+                {cmsContent.businessHours}
               </li>
             </ul>
           </div>

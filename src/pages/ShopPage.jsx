@@ -2,7 +2,6 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X, RotateCcw } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { CATEGORIES, ARTISTS } from '../data/catalog';
 import ArtworkCard from '../components/ArtworkCard';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -15,7 +14,7 @@ export default function ShopPage() {
     'Browse original paintings, contemporary Islamic calligraphy, limited editions, and minimalist artworks by LUMA.'
   );
 
-  const { artworks } = useStore();
+  const { publishedArtworks: artworks, publishedCategories, publishedArtists } = useStore();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [category, setCategory] = useState(searchParams.get('category') || 'All');
@@ -140,7 +139,7 @@ export default function ShopPage() {
           onChange={(e) => updateFilter(setCategory)(e.target.value)}
         >
           <option value="All">All Categories</option>
-          {CATEGORIES.map((c) => (
+          {publishedCategories.map((c) => (
             <option key={c.slug} value={c.name}>{c.name}</option>
           ))}
         </select>
@@ -239,7 +238,7 @@ export default function ShopPage() {
           onChange={(e) => updateFilter(setArtist)(e.target.value)}
         >
           <option value="All">All Artists</option>
-          {ARTISTS.map((a) => (
+          {publishedArtists.map((a) => (
             <option key={a.id} value={a.name}>{a.name}</option>
           ))}
         </select>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Upload, X, CheckCircle2, ArrowDown } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { CATEGORIES, PREVIOUS_COMMISSIONS } from '../data/catalog';
+import { PREVIOUS_COMMISSIONS } from '../data/catalog';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -14,7 +14,7 @@ export default function CustomOrderPage() {
     'Commission bespoke paintings, abstract works, and custom Islamic calligraphy with LUMA Creative Studio.'
   );
 
-  const { submitCustomOrder } = useStore();
+  const { submitCustomOrder, publishedCategories, uploadMediaFile } = useStore();
 
   const [form, setForm] = useState({
     fullName: '',
@@ -71,29 +71,30 @@ export default function CustomOrderPage() {
     },
   ];
 
-  const handleFileUpload = (e) => {
+  const handleFileUpload = async (e) => {
     setUploadError('');
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
 
-    files.forEach((file) => {
+    for (const file of files) {
       if (!ALLOWED_TYPES.includes(file.type)) {
         setUploadError('Only JPG, PNG, or WEBP reference images are accepted.');
-        return;
+        continue;
       }
       if (file.size > MAX_FILE_BYTES) {
         setUploadError(`"${file.name}" exceeds the 5 MB per-image limit.`);
-        return;
+        continue;
       }
-      const reader = new FileReader();
-      reader.onload = () => {
+      try {
+        const uploaded = await uploadMediaFile(file, file.name);
         setReferences((prev) => [
           ...prev.slice(0, 3),
-          { name: file.name, size: file.size, dataUrl: reader.result },
+          { name: file.name, size: file.size, dataUrl: uploaded.url },
         ]);
-      };
-      reader.readAsDataURL(file);
-    });
+      } catch {
+        setUploadError(`Could not upload "${file.name}".`);
+      }
+    }
     e.target.value = '';
   };
 
@@ -109,11 +110,15 @@ export default function CustomOrderPage() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
-    const req = submitCustomOrder({ ...form, references });
-    setSubmittedReq(req);
+    try {
+      const req = await submitCustomOrder({ ...form, references });
+      setSubmittedReq(req);
+    } catch {
+      return;
+    }
     setForm({
       fullName: '',
       email: '',
@@ -297,7 +302,7 @@ export default function CustomOrderPage() {
                         value={form.category}
                         onChange={(e) => setForm({ ...form, category: e.target.value })}
                       >
-                        {CATEGORIES.map((c) => (
+                        {publishedCategories.map((c) => (
                           <option key={c.slug} value={c.name}>{c.name}</option>
                         ))}
                       </select>

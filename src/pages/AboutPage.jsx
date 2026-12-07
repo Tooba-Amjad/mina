@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { ARTISTS } from '../data/catalog';
+import { useStore } from '../context/StoreContext';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -10,6 +10,7 @@ export default function AboutPage() {
     'About Us',
     'Discover LUMA Art Gallery & Creative Studio — our story, mission, vision, values, and resident artists.'
   );
+  const { publishedArtists, cmsContent } = useStore();
 
   const values = [
     { name: 'Creativity', desc: 'Honouring experimentation, tactile craftsmanship, and fresh visual dialogue.' },
@@ -29,7 +30,7 @@ export default function AboutPage() {
             <div>
               <span className="eyebrow">LUMA Studio</span>
               <h1 style={{ fontSize: 'clamp(2.1rem, 4vw, 3.3rem)', marginBottom: '1rem' }}>
-                Art Is More Than What We See.
+                {cmsContent.aboutHeroHeading}
               </h1>
               <p style={{ color: 'var(--color-charcoal-muted)', lineHeight: 1.8, fontSize: '1.02rem' }}>
                 LUMA is a contemporary art gallery and bespoke creative studio dedicated to bringing
@@ -56,9 +57,7 @@ export default function AboutPage() {
               <span className="eyebrow">01. Our Story</span>
               <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>Rooted in Studio Craft</h2>
               <p style={{ margin: 0, color: 'var(--color-charcoal-muted)', lineHeight: 1.75 }}>
-                Born from a desire to make authentic contemporary art deeply welcoming, LUMA began
-                as a collaborative studio in Lahore uniting painters, calligraphers, and interior
-                curators under one roof.
+                {cmsContent.aboutStory}
               </p>
             </div>
 
@@ -66,8 +65,7 @@ export default function AboutPage() {
               <span className="eyebrow">02. Our Mission</span>
               <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>Accessible Meaning</h2>
               <p style={{ margin: 0, color: 'var(--color-charcoal-muted)', lineHeight: 1.75 }}>
-                Make meaningful artistic expression accessible and create a space where creativity,
-                imagination, and individuality come together seamlessly.
+                {cmsContent.aboutMission}
               </p>
             </div>
 
@@ -75,8 +73,7 @@ export default function AboutPage() {
               <span className="eyebrow">03. Our Vision</span>
               <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>A Creative Destination</h2>
               <p style={{ margin: 0, color: 'var(--color-charcoal-muted)', lineHeight: 1.75 }}>
-                Build a creative destination that celebrates artistic talent and connects emerging
-                and established artists with people who appreciate meaningful art.
+                {cmsContent.aboutVision}
               </p>
             </div>
           </div>
@@ -117,7 +114,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid-2">
-            {ARTISTS.map((artist) => (
+            {publishedArtists.map((artist) => (
               <div key={artist.id} className="card-surface" style={{ display: 'flex', gap: '1.25rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 <img
                   src={artist.image}

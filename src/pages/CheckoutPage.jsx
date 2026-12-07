@@ -15,6 +15,7 @@ export default function CheckoutPage() {
     cartSummary,
     currentUser,
     paymentMethods,
+    shippingTaxConfig,
     placeOrder,
   } = useStore();
 
@@ -24,22 +25,25 @@ export default function CheckoutPage() {
   );
 
   const deliveryOptions = useMemo(() => {
-    const standardFee = cartSummary.subtotal >= 80000 ? 0 : 1500;
+    const threshold = shippingTaxConfig.freeShippingThreshold ?? 80000;
+    const stdFee = shippingTaxConfig.standardFee ?? 1500;
+    const expFee = shippingTaxConfig.expressFee ?? 3000;
+    const standardFee = cartSummary.subtotal >= threshold ? 0 : stdFee;
     return [
       {
         id: 'insured_standard',
         label: 'Insured Gallery Delivery',
         fee: standardFee,
-        eta: '4–6 business days nationwide',
+        eta: shippingTaxConfig.standardEta || '4–6 business days nationwide',
       },
       {
         id: 'white_glove',
         label: 'Express Timber Crate & White-Glove Courier',
-        fee: 3000,
-        eta: '2–3 business days (Lahore, Islamabad, Karachi)',
+        fee: expFee,
+        eta: shippingTaxConfig.expressEta || '2–3 business days (Lahore, Islamabad, Karachi)',
       },
     ];
-  }, [cartSummary.subtotal]);
+  }, [cartSummary.subtotal, shippingTaxConfig]);
 
   const savedAddr = currentUser?.addresses?.[0];
 
@@ -66,7 +70,7 @@ export default function CheckoutPage() {
 
   const selectedDelivery = deliveryOptions.find((d) => d.id === deliveryId) || deliveryOptions[0];
   const selectedPayment = enabledPayments.find((p) => p.id === paymentId);
-  const finalTotal = Math.max(0, cartSummary.subtotal - cartSummary.discount) + selectedDelivery.fee;
+  const finalTotal = Math.max(0, cartSummary.subtotal - cartSummary.discount) + selectedDelivery.fee + (cartSummary.tax || 0);
 
   if (cart.length === 0) {
     return (
@@ -94,7 +98,7 @@ export default function CheckoutPage() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const next = {};
     if (!customer.fullName.trim()) next.fullName = 'Full name is required.';
@@ -109,7 +113,7 @@ export default function CheckoutPage() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    const res = placeOrder({
+    const res = await placeOrder({
       customer,
       shippingAddress: address,
       deliveryMethod: selectedDelivery,

@@ -69,25 +69,25 @@ export default function AccountPage() {
       )
     : [];
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setAuthError('');
-    const res = loginUser(loginForm);
+    const res = await loginUser(loginForm);
     if (!res.ok) setAuthError(res.message);
   };
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
     setAuthError('');
     if (!regForm.fullName.trim() || !regForm.email.includes('@') || regForm.password.length < 4) {
       setAuthError('Please enter your full name, valid email, and password (4+ characters).');
       return;
     }
-    const res = registerUser(regForm);
+    const res = await registerUser(regForm);
     if (!res.ok) setAuthError(res.message);
   };
 
-  const handleReset = (e) => {
+  const handleReset = async (e) => {
     e.preventDefault();
     setAuthError('');
     setAuthMsg('');
@@ -95,7 +95,7 @@ export default function AccountPage() {
       setAuthError('Enter your registered email and a new password (4+ characters).');
       return;
     }
-    const res = resetUserPassword(resetForm.email, resetForm.newPassword);
+    const res = await resetUserPassword(resetForm.email, resetForm.newPassword);
     if (!res.ok) {
       setAuthError(res.message);
     } else {

@@ -19,7 +19,16 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 export default function ArtworkDetailPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { artworks, addToCart, wishlist, toggleWishlist } = useStore();
+  const {
+    artworks,
+    publishedArtworks,
+    addToCart,
+    wishlist,
+    toggleWishlist,
+    getEffectivePrice,
+    shippingTaxConfig,
+    approvedReviews,
+  } = useStore();
 
   const artwork = useMemo(
     () => artworks.find((a) => a.slug === slug),
@@ -58,10 +67,13 @@ export default function ArtworkDetailPage() {
 
   const images = artwork.images?.length ? artwork.images : ['/images/art-abstract.jpg'];
   const isWishlisted = wishlist.includes(artwork.id);
-  const isSoldOut = artwork.availability === 'Sold Out' || artwork.stock <= 0;
+  const isSoldOut =
+    ['Sold Out', 'Reserved', 'Unavailable'].includes(artwork.availability) || artwork.stock <= 0;
   const maxQty = Math.max(1, artwork.stock || 1);
+  const effectivePrice = getEffectivePrice(artwork);
+  const pieceReviews = approvedReviews.filter((r) => r.artworkId === artwork.id);
 
-  const related = artworks
+  const related = publishedArtworks
     .filter((a) => a.id !== artwork.id && (a.category === artwork.category || a.artistName === artwork.artistName))
     .slice(0, 4);
 
@@ -190,7 +202,12 @@ export default function ArtworkDetailPage() {
               </p>
 
               <div style={{ fontSize: '1.65rem', fontWeight: 600, color: 'var(--color-burgundy)', marginBottom: '1.15rem' }}>
-                {formatPKR(artwork.price)}
+                {formatPKR(effectivePrice)}
+                {artwork.salePrice && artwork.salePrice < artwork.price && (
+                  <span style={{ fontSize: '1rem', textDecoration: 'line-through', color: 'var(--color-charcoal-subtle)', marginLeft: '0.6rem', fontWeight: 400 }}>
+                    {formatPKR(artwork.price)}
+                  </span>
+                )}
               </div>
 
               <p style={{ color: 'var(--color-charcoal)', lineHeight: 1.75, marginBottom: '1.5rem' }}>
@@ -336,9 +353,8 @@ export default function ArtworkDetailPage() {
                 <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                   <ShieldCheck size={18} color="#681F35" style={{ flexShrink: 0, marginTop: '3px' }} />
                   <div>
-                    <strong>Packaging &amp; Charges:</strong> Museum-grade foam corners and reinforced
-                    timber crating. Standard insured delivery is PKR 1,500 nationwide, or complimentary
-                    on orders over PKR 80,000.
+                    <strong>Packaging &amp; Charges:</strong> {shippingTaxConfig.packagingInstructions}{' '}
+                    Standard insured delivery is {formatPKR(shippingTaxConfig.standardFee)} nationwide, or complimentary on orders over {formatPKR(shippingTaxConfig.freeShippingThreshold)}.
                   </div>
                 </div>
               </div>

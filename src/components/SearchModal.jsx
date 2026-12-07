@@ -2,11 +2,10 @@ import React, { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { CATEGORIES } from '../data/catalog';
 import { formatPKR } from '../utils/format';
 
 export default function SearchModal() {
-  const { searchOpen, setSearchOpen, artworks } = useStore();
+  const { searchOpen, setSearchOpen, publishedArtworks: artworks, publishedCategories } = useStore();
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
@@ -84,7 +83,7 @@ export default function SearchModal() {
               Browse by Category
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              {CATEGORIES.map((cat) => (
+              {publishedCategories.map((cat) => (
                 <button
                   key={cat.slug}
                   type="button"

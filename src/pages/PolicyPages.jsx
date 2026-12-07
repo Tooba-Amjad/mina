@@ -1,6 +1,7 @@
 import React from 'react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useStore } from '../context/StoreContext';
 
 function PolicyShell({ title, eyebrow, intro, sections }) {
   useDocumentTitle(title, intro);
@@ -35,34 +36,19 @@ function PolicyShell({ title, eyebrow, intro, sections }) {
 }
 
 export function FaqsPage() {
+  const { cmsContent } = useStore();
   return (
     <PolicyShell
       title="Frequently Asked Questions"
       eyebrow="Collector Support"
       intro="Clear answers regarding original artworks, framing, custom commissions, payments, and insured shipping."
-      sections={[
-        {
-          heading: 'Are LUMA paintings original 1-of-1 artworks?',
-          body: 'Yes. Artworks labelled "Original" are single-edition hand-painted creations signed by the artist and accompanied by a signed Certificate of Authenticity. Limited Editions are numbered and capped at their stated run.',
-        },
-        {
-          heading: 'How are artworks packaged for delivery across Pakistan?',
-          body: 'Every canvas is wrapped in acid-free glassine paper, reinforced with dense foam corner guards, and enclosed in custom double-walled or timber crating.',
-        },
-        {
-          heading: 'Do artworks come ready to hang?',
-          body: 'All stretched canvases and framed editions arrive with gallery D-rings or hanging wire installed.',
-        },
-        {
-          heading: 'Can I request bespoke sizes or framing?',
-          body: 'Yes. Visit our Custom Order page to specify exact wall measurements, preferred colours, and framing style.',
-        },
-      ]}
+      sections={(cmsContent.faqs || []).map((f) => ({ heading: f.question, body: f.answer }))}
     />
   );
 }
 
 export function ShippingPolicyPage() {
+  const { cmsContent } = useStore();
   return (
     <PolicyShell
       title="Shipping & Delivery Policy"
@@ -70,12 +56,8 @@ export function ShippingPolicyPage() {
       intro="We deliver original artworks safely across Pakistan using insured art couriers."
       sections={[
         {
-          heading: 'Processing & Dispatch Times',
-          body: 'In-stock artworks ship within 2 to 5 business days. Custom framing requests add 2–3 studio days. Commissioned works follow the timeline agreed in your custom proposal.',
-        },
-        {
-          heading: 'Delivery Coverage & Rates',
-          body: 'Flat insured gallery delivery is PKR 1,500 nationwide (Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and surrounding cities). Orders above PKR 80,000 qualify for complimentary shipping.',
+          heading: 'Studio Shipping Policy',
+          body: cmsContent.shippingPolicyBody,
         },
         {
           heading: 'Transit Inspection',
@@ -87,6 +69,7 @@ export function ShippingPolicyPage() {
 }
 
 export function ReturnPolicyPage() {
+  const { cmsContent } = useStore();
   return (
     <PolicyShell
       title="Return & Refund Policy"
@@ -94,16 +77,12 @@ export function ReturnPolicyPage() {
       intro="We want you to collect with confidence. Please review our transparent return guidelines below."
       sections={[
         {
-          heading: '7-Day Inspection Window',
-          body: 'Ready-to-ship standard artworks may be returned within 7 days of delivery provided the piece is unused, unhung, and repacked in its original protective crating.',
+          heading: 'Return & Refund Terms',
+          body: cmsContent.returnPolicyBody,
         },
         {
           heading: 'Damaged or Incorrect Items',
           body: 'In the rare event an artwork arrives damaged or differs from your order, LUMA covers return shipping and provides a full replacement, repair, or 100% refund.',
-        },
-        {
-          heading: 'Custom Commissions',
-          body: 'Because bespoke custom orders are crafted to your exact dimensions and palette with approval checkpoints along the way, they are non-refundable once final approval is given.',
         },
       ]}
     />
@@ -111,6 +90,7 @@ export function ReturnPolicyPage() {
 }
 
 export function PrivacyPolicyPage() {
+  const { cmsContent } = useStore();
   return (
     <PolicyShell
       title="Privacy Policy"
@@ -118,12 +98,8 @@ export function PrivacyPolicyPage() {
       intro="LUMA collects only the information necessary to process orders, coordinate delivery, and deliver requested updates."
       sections={[
         {
-          heading: 'Information We Collect',
-          body: 'We collect your name, email address, phone number, and shipping address exclusively to fulfil artwork orders, respond to inquiries, and manage commission requests.',
-        },
-        {
-          heading: 'Payment Security',
-          body: 'LUMA never stores raw debit or credit card details. Online card transactions, when enabled, are processed through certified payment gateway partners.',
+          heading: 'Information & Security',
+          body: cmsContent.privacyPolicyBody,
         },
         {
           heading: 'Your Rights',
@@ -135,6 +111,7 @@ export function PrivacyPolicyPage() {
 }
 
 export function TermsPage() {
+  const { cmsContent } = useStore();
   return (
     <PolicyShell
       title="Terms & Conditions"
@@ -142,16 +119,8 @@ export function TermsPage() {
       intro="By browsing or purchasing from LUMA Art Gallery & Creative Studio, you agree to the terms outlined below."
       sections={[
         {
-          heading: 'Artwork Representation & Copyright',
-          body: 'All artworks remain the intellectual property of LUMA and the respective artist. Purchasing an original or print transfers physical ownership of the piece, not commercial reproduction rights.',
-        },
-        {
-          heading: 'Pricing & Availability',
-          body: 'All listed prices are in Pakistani Rupees (PKR). Original 1-of-1 paintings are subject to prior sale.',
-        },
-        {
-          heading: 'Custom Commission Approvals',
-          body: 'Custom commissions commence upon deposit receipt and follow the revision milestones agreed upon in your studio brief.',
+          heading: 'Representation, Pricing & Commissions',
+          body: cmsContent.termsPolicyBody,
         },
       ]}
     />

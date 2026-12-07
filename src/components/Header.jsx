@@ -19,6 +19,7 @@ export default function Header() {
     notifications,
     markNotificationsRead,
     setSearchOpen,
+    cmsContent,
   } = useStore();
 
   const [scrolled, setScrolled] = useState(false);
@@ -52,10 +53,10 @@ export default function Header() {
   return (
     <>
       <div className="announcement-bar">
-        <span>
-          Complimentary insured delivery on orders above PKR 80,000 • Bespoke commissions open for Winter 2026
-        </span>
-        <Link to="/custom-order">Request Custom Art</Link>
+        <span>{cmsContent.announcementText}</span>
+        <Link to={cmsContent.announcementCtaUrl || '/custom-order'}>
+          {cmsContent.announcementCtaLabel || 'Request Custom Art'}
+        </Link>
       </div>
 
       <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>

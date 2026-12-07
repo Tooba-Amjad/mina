@@ -23,9 +23,9 @@ export default function CartPage() {
   const [couponInput, setCouponInput] = useState('');
   const [couponFeedback, setCouponFeedback] = useState(null);
 
-  const handleApplyCoupon = (e) => {
+  const handleApplyCoupon = async (e) => {
     e.preventDefault();
-    const res = applyCoupon(couponInput, cartSummary.subtotal);
+    const res = await applyCoupon(couponInput, cartSummary.subtotal);
     setCouponFeedback(res);
     if (res.ok) setCouponInput('');
   };

@@ -10,7 +10,6 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { CATEGORIES, ARTISTS, TESTIMONIALS } from '../data/catalog';
 import ArtworkCard from '../components/ArtworkCard';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -20,13 +19,23 @@ export default function HomePage() {
     'LUMA is a premium contemporary online art gallery and custom art studio offering original paintings, Islamic calligraphy, and bespoke commissions.'
   );
 
-  const { artworks, subscribeNewsletter } = useStore();
+  const {
+    publishedArtworks: artworks,
+    publishedCategories,
+    publishedArtists,
+    approvedReviews,
+    banners,
+    cmsContent,
+    subscribeNewsletter,
+  } = useStore();
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(true);
   const [newsletterMsg, setNewsletterMsg] = useState(null);
 
   const bestsellers = artworks.filter((a) => a.isBestseller).slice(0, 4);
   const newArrivals = artworks.filter((a) => a.isNewArrival).slice(0, 4);
+  const featuredArtists = publishedArtists.filter((a) => a.featured !== false);
+  const activeBanner = banners.find((b) => b.active);
 
   const benefits = [
     {
@@ -60,13 +69,13 @@ export default function HomePage() {
     '/images/art-minimalist.svg',
   ];
 
-  const handleNewsletter = (e) => {
+  const handleNewsletter = async (e) => {
     e.preventDefault();
     if (!consent) {
       setNewsletterMsg({ ok: false, text: 'Please confirm your consent to receive studio emails.' });
       return;
     }
-    const res = subscribeNewsletter(email);
+    const res = await subscribeNewsletter(email);
     setNewsletterMsg({ ok: res.ok, text: res.message });
     if (res.ok) setEmail('');
   };
@@ -102,7 +111,7 @@ export default function HomePage() {
                 color: 'var(--color-burgundy)',
               }}
             >
-              Art That Speaks Beyond Words.
+              {cmsContent.heroHeadline}
             </h1>
             <p
               style={{
@@ -113,15 +122,14 @@ export default function HomePage() {
                 lineHeight: 1.75,
               }}
             >
-              Explore a curated collection of artistic expressions, timeless creations and unique
-              pieces designed to transform your space.
+              {cmsContent.heroSupportingCopy}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem' }}>
               <Link to="/shop" className="btn btn--primary">
-                Explore Collection <ArrowRight size={16} />
+                {cmsContent.heroPrimaryCta || 'Explore Collection'} <ArrowRight size={16} />
               </Link>
               <Link to="/custom-order" className="btn btn--secondary">
-                Create Custom Art
+                {cmsContent.heroSecondaryCta || 'Create Custom Art'}
               </Link>
             </div>
           </div>
@@ -136,7 +144,7 @@ export default function HomePage() {
             }}
           >
             <img
-              src="/images/hero-gallery.jpg"
+              src={cmsContent.heroImage || '/images/hero-gallery.jpg'}
               alt="LUMA Contemporary Art Gallery Exhibition Wall"
               style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }}
             />
@@ -196,7 +204,7 @@ export default function HomePage() {
               gap: '1.25rem',
             }}
           >
-            {CATEGORIES.map((cat) => (
+            {publishedCategories.map((cat) => (
               <Link
                 key={cat.slug}
                 to={`/shop?category=${encodeURIComponent(cat.name)}`}
@@ -271,11 +279,9 @@ export default function HomePage() {
             </div>
             <div>
               <span className="eyebrow">Our Philosophy</span>
-              <h2 className="section-title">Where Art Becomes An Experience.</h2>
+              <h2 className="section-title">{cmsContent.brandIntroHeading}</h2>
               <p style={{ color: 'var(--color-charcoal-muted)', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-                LUMA was founded to bridge museum-calibre craftsmanship with intimate everyday
-                living. Every canvas is thoughtfully curated or created inside our studio—balancing
-                expressive material depth with tranquil contemporary restraint.
+                {cmsContent.brandIntroCopy}
               </p>
               <p style={{ color: 'var(--color-charcoal-muted)', lineHeight: 1.8, marginBottom: '1.75rem' }}>
                 Whether acquiring an original 1-of-1 painting or collaborating on a custom
@@ -322,12 +328,10 @@ export default function HomePage() {
                 Bespoke Commissions
               </span>
               <h2 className="section-title" style={{ color: 'var(--color-warm-ivory)' }}>
-                Your Vision. Our Creativity.
+                {activeBanner?.heading || cmsContent.customPromoHeading}
               </h2>
               <p style={{ color: 'rgba(241, 232, 220, 0.82)', lineHeight: 1.8, marginBottom: '1.75rem' }}>
-                Have a specific wall dimension, interior colour palette, or meaningful calligraphic
-                verse in mind? Our studio artists collaborate with you from initial concept sketch
-                to final framed installation.
+                {activeBanner?.description || cmsContent.customPromoCopy}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem' }}>
                 <Link to="/custom-order" className="btn btn--gold">
@@ -424,7 +428,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid-4">
-            {ARTISTS.map((artist) => (
+            {featuredArtists.map((artist) => (
               <article key={artist.id} className="product-card">
                 <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', backgroundColor: '#F8F4EE' }}>
                   <img
@@ -470,7 +474,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid-3">
-            {TESTIMONIALS.map((t) => (
+            {approvedReviews.map((t) => (
               <blockquote
                 key={t.id}
                 className="card-surface"
@@ -480,9 +484,9 @@ export default function HomePage() {
                   “{t.quote}”
                 </p>
                 <footer style={{ paddingTop: '0.75rem', borderTop: '1px solid rgba(214, 185, 140, 0.45)', fontSize: '0.84rem' }}>
-                  <strong style={{ color: 'var(--color-burgundy)' }}>{t.name}</strong> &bull; {t.city}
+                  <strong style={{ color: 'var(--color-burgundy)' }}>{t.authorName}</strong> &bull; {t.city}
                   <div style={{ color: 'var(--color-charcoal-muted)', fontSize: '0.78rem', marginTop: '0.15rem' }}>
-                    Collected: {t.artwork}
+                    Collected: {t.artworkTitle}
                   </div>
                 </footer>
               </blockquote>

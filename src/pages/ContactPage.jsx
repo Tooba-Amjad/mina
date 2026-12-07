@@ -10,7 +10,7 @@ export default function ContactPage() {
     'Get in touch with LUMA Art Gallery & Creative Studio for artwork inquiries, custom commissions, and collaborations.'
   );
 
-  const { submitInquiry } = useStore();
+  const { submitInquiry, cmsContent } = useStore();
   const [form, setForm] = useState({
     fullName: '',
     email: '',
@@ -36,7 +36,7 @@ export default function ContactPage() {
     },
   ];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const next = {};
     if (!form.fullName.trim()) next.fullName = 'Full name is required.';
@@ -46,9 +46,13 @@ export default function ContactPage() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    submitInquiry(form);
-    setSent(true);
-    setForm({ fullName: '', email: '', phone: '', subject: '', message: '' });
+    try {
+      await submitInquiry(form);
+      setSent(true);
+      setForm({ fullName: '', email: '', phone: '', subject: '', message: '' });
+    } catch {
+      // handled via toast
+    }
   };
 
   return (
@@ -78,19 +82,19 @@ export default function ContactPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem', fontSize: '0.94rem' }}>
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
                     <Mail size={18} color="#681F35" />
-                    <span><strong>Email:</strong> studio@luma-gallery.pk</span>
+                    <span><strong>Email:</strong> {cmsContent.contactEmail}</span>
                   </div>
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
                     <Phone size={18} color="#681F35" />
-                    <span><strong>Phone &amp; WhatsApp:</strong> +92 300 8451920</span>
+                    <span><strong>Phone &amp; WhatsApp:</strong> {cmsContent.contactPhone}</span>
                   </div>
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <MapPin size={18} color="#681F35" style={{ marginTop: '3px', flexShrink: 0 }} />
-                    <span><strong>Gallery Studio:</strong> Studio 12, Main Boulevard, Gulberg III, Lahore, Pakistan</span>
+                    <span><strong>Gallery Studio:</strong> {cmsContent.contactAddress}</span>
                   </div>
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
                     <Clock size={18} color="#681F35" />
-                    <span><strong>Hours:</strong> Monday – Saturday, 10:00 AM – 7:00 PM PKT</span>
+                    <span><strong>Hours:</strong> {cmsContent.businessHours}</span>
                   </div>
                 </div>
 

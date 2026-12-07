@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight, Package } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
@@ -7,8 +7,18 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function OrderConfirmationPage() {
   const { orderNumber } = useParams();
-  const { orders } = useStore();
-  const order = orders.find((o) => o.orderNumber === orderNumber);
+  const { orders, fetchOrderByNumber } = useStore();
+  const localMatch = orders.find((o) => o.orderNumber === orderNumber);
+  const [fetchedOrder, setFetchedOrder] = useState(null);
+  const order = localMatch || fetchedOrder;
+
+  useEffect(() => {
+    if (!localMatch && orderNumber) {
+      fetchOrderByNumber(orderNumber).then((o) => {
+        if (o) setFetchedOrder(o);
+      });
+    }
+  }, [localMatch, orderNumber, fetchOrderByNumber]);
 
   useDocumentTitle(
     order ? `Order ${order.orderNumber} Confirmed` : 'Order Confirmation',
